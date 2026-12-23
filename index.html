@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luck Reveal — En mi app no pagas por ver quién te dio like</title>
+<meta name="description" content="Luck Reveal: conoce gente sin que todo dependa de una foto. En mi app no pagas por ver quién te dio like. Juegas y te lo ganas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--txt:#2a1408;--mut:#6b4a38;--orange:#ff7a1a;--deep:#c44f00;--gold:#ffc233;--r-lg:28px;--ease:cubic-bezier(.22,1,.36,1);--shadow-3d:0 1px 0 rgba(255,255,255,.9) inset,0 -2px 6px rgba(196,79,0,.08) inset,0 10px 20px -8px rgba(196,79,0,.25),0 30px 60px -20px rgba(196,79,0,.35)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font-family:Nunito,system-ui,sans-serif;font-weight:500;background:radial-gradient(1200px 600px at 85% -10%,#ffe2a8 0%,transparent 55%),radial-gradient(900px 500px at -10% 20%,#ffd9b8 0%,transparent 50%),linear-gradient(180deg,#fff4e8,#ffe8cf);color:var(--txt);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh;position:relative}
+.orb{position:fixed;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none;z-index:0;animation:float 14s ease-in-out infinite}
+.orb.o1{width:420px;height:420px;background:radial-gradient(circle at 30% 30%,#ffd27a,#ff7a1a 60%,transparent 75%);top:-120px;left:-80px}
+.orb.o2{width:380px;height:380px;background:radial-gradient(circle at 40% 40%,#ffb3d9,#ff5fa2 60%,transparent 75%);bottom:-100px;right:-60px;animation-delay:-4s}
+.orb.o3{width:320px;height:320px;background:radial-gradient(circle at 35% 35%,#c9b8ff,#7b5cff 60%,transparent 75%);top:40%;right:10%;animation-delay:-8s;opacity:.4}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-40px) scale(1.08)}}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;line-height:1.08}
+main{max-width:1040px;margin:0 auto;padding:36px 22px 80px;position:relative;z-index:1}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:22px;perspective:1800px}
+.card{position:relative;grid-column:span 3;background:rgba(255,255,255,.72);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);border-radius:var(--r-lg);padding:28px;border:1.5px solid rgba(255,255,255,.9);box-shadow:var(--shadow-3d);transition:transform .55s var(--ease),box-shadow .55s var(--ease);transform-style:preserve-3d;isolation:isolate;overflow:hidden;will-change:transform}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);opacity:0;pointer-events:none;z-index:2;transform:translateX(-100%)}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(500px 260px at 100% 0%,rgba(255,194,51,.25),transparent 65%);opacity:0;transition:opacity .5s var(--ease);z-index:-1}
+.card:hover{transform:translateY(-10px) rotateX(2deg) rotateY(-2deg);box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 -2px 6px rgba(196,79,0,.1) inset,0 20px 40px -10px rgba(196,79,0,.35),0 50px 80px -20px rgba(196,79,0,.45)}
+.card:hover::before{opacity:1;transform:translateX(100%);transition:transform .9s var(--ease),opacity .3s}
+.card:hover::after{opacity:1}
+.card h2{font-size:1.38rem;margin-bottom:10px;transform:translateZ(20px)}
+.card p{color:var(--mut);font-size:1rem;transform:translateZ(10px)}
+.ico{display:grid;place-items:center;width:68px;height:68px;margin-bottom:18px;border-radius:22px;font-size:2rem;background:radial-gradient(circle at 30% 25%,#fff,#ffe2a8 35%,var(--gold));box-shadow:0 2px 0 rgba(255,255,255,.9) inset,0 -6px 14px rgba(196,79,0,.25) inset,0 8px 0 #d99a12,0 14px 28px -6px rgba(217,154,18,.6);transition:transform .55s var(--ease);transform:translateZ(40px)}
+.card:hover .ico{transform:translateZ(60px) translateY(-4px) rotate(-6deg) scale(1.08)}
+.hero{grid-column:span 6;background:radial-gradient(700px 360px at 85% -10%,rgba(255,255,255,.45),transparent 55%),radial-gradient(500px 300px at 10% 110%,rgba(255,95,162,.35),transparent 60%),linear-gradient(145deg,#ff9a2e,var(--orange) 50%,#e84e00);border-color:rgba(255,255,255,.35);box-shadow:0 2px 0 rgba(255,255,255,.5) inset,0 -4px 12px rgba(122,45,0,.3) inset,0 10px 0 var(--deep),0 50px 80px -20px rgba(196,79,0,.55);padding:56px 36px 52px;color:#fff;text-align:center}
+.hero::before{display:none}.hero:hover{transform:translateY(-6px)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.logo-wrap{display:block;width:min(560px,100%);margin:0 auto;background:linear-gradient(180deg,#fffaf1,#fff0dc);border:1.5px solid rgba(255,255,255,.9);border-radius:30px;padding:20px 24px 10px;box-shadow:0 2px 0 rgba(255,255,255,.95) inset,0 8px 0 var(--deep),0 22px 40px -10px rgba(122,45,0,.5);transform:translateZ(30px);transition:transform .5s var(--ease)}
+.hero:hover .logo-wrap{transform:translateZ(50px) translateY(-3px)}
+.logo{display:block;width:100%;height:auto}
+.hero .slogan{font-family:Fredoka,system-ui,sans-serif;font-size:clamp(1.4rem,4.2vw,2.1rem);line-height:1.18;margin-top:22px;font-weight:700;text-shadow:0 3px 0 rgba(196,79,0,.35)}
+.hero p{color:#fff;font-weight:700;max-width:640px;margin-top:14px}
+.hero p.sub{font-weight:500;opacity:.96;max-width:620px;margin-left:auto;margin-right:auto}
+.estado{display:inline-flex;align-items:center;gap:10px;margin-top:28px;padding:12px 20px;border-radius:999px;background:linear-gradient(180deg,#fff,#fff4e0);color:var(--deep);font-weight:800;font-size:.95rem;box-shadow:0 6px 0 var(--deep),0 14px 26px -8px rgba(196,79,0,.45)}
+.estado::before{content:"";width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#86efac,#22c55e);box-shadow:0 0 0 4px rgba(34,197,94,.25);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+.wide{grid-column:span 4}.small{grid-column:span 2}.full{grid-column:span 6}
+.gold{background:radial-gradient(500px 260px at 0 0,rgba(255,255,255,.6),transparent 60%),linear-gradient(150deg,#fff3c4,var(--gold));box-shadow:0 2px 0 rgba(255,255,255,.9) inset,0 10px 0 #d99a12,0 22px 44px -12px rgba(196,79,0,.4)}
+.gold p{color:var(--txt)}
+.full h2{font-size:1.55rem}.full p{font-size:1.05rem;max-width:720px}
+.space-card{padding:0;background:linear-gradient(160deg,#1a0b45,#07031f 60%,#2b1660);border-color:rgba(123,92,255,.4);box-shadow:0 10px 0 #1b0b45,0 26px 50px -12px rgba(43,22,96,.7),0 0 60px -10px rgba(123,92,255,.35)}
+.space-card img{display:block;width:100%;height:auto}
+.space-card .space-copy{padding:24px 28px 28px;color:#fff}
+.space-card p{color:#d9d2ff}
+footer{text-align:center;color:var(--mut);margin-top:56px;display:flex;flex-direction:column;align-items:center;gap:8px;position:relative;z-index:1}
+footer strong{color:var(--deep)}
+footer .paw{font-size:1.6rem;filter:drop-shadow(0 4px 0 var(--deep))}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:680px){.card,.wide,.small,.full{grid-column:span 6}.hero{padding:40px 22px 36px}main{padding:24px 16px 60px}.bento{gap:16px}.orb{opacity:.35}}
+@media(hover:none){.card:hover,.hero:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+<main>
+<div class="bento">
+<header class="card hero reveal">
+<h1 class="sr-only">Luck Reveal</h1>
+<span class="logo-wrap"><img class="logo" src="logo-luck-reveal.webp" alt="Luck Reveal" width="1000" height="833"></span>
+<p class="slogan">En mi app no pagas por ver quién te dio like. Juegas y te lo ganas.</p>
+<p class="sub">Una app para conocer gente donde no todo depende de una foto: conversa primero, juega, gana tokens y descubre quién conectó contigo.</p>
+<span class="estado">En prueba cerrada, camino a Google Play</span>
+</header>
+<article class="card wide reveal"><div class="ico" aria-hidden="true">💬</div><h2>El Muro</h2><p>Un tema nuevo cada día para empezar a platicar sin la presión de dar o recibir un like. El tema cambia a medianoche y la conversación empieza de cero.</p></article>
+<article class="card small gold reveal"><div class="ico" aria-hidden="true">🎰</div><h2>Casino y tokens</h2><p>Juega, gana tokens y úsalos en la tienda para revelar likes y matches. Cada día tienes una revelación gratis.</p></article>
+<article class="card reveal"><div class="ico" aria-hidden="true">📸</div><h2>Chat con confianza</h2><p>Notas de voz, zumbidos como los de antes y fotos de cámara con holograma de fecha y hora, para saber que la foto es de verdad y de hoy.</p></article>
+<article class="card reveal"><div class="ico" aria-hidden="true">🎨</div><h2>A tu estilo</h2><p>Cinco barras de navegación: sakura y ultra wave gratis; gooey, plasma y fluffy con Premium.</p></article>
+<article class="card full space-card reveal">
+<img src="chiros-espaciales-opt.webp" alt="Chiro, Lalito y Rocky astronautas en Luck Reveal" width="1400" height="933" loading="lazy">
+<div class="space-copy"><h2>Chiros Espaciales</h2><p>Chiro, Lalito y Rocky te acompañan en los juegos y el casino de Luck Reveal.</p></div>
+</article>
+<aside class="card full reveal"><h2>Conectar no requiere pagar dinero real</h2><p>Premium es opcional y suma extras como ver tus likes sin límite, ocultar tu estado en línea y quitar los anuncios.</p></aside>
+</div>
+<footer class="reveal"><span class="paw">🐾</span><span>Hecha en México por <strong>Chiro's Brothers</strong></span></footer>
+</main>
+<script>
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+      setTimeout(()=>{ e.target.style.transitionDelay='0ms'; }, 900);
+    }
+  });
+},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach((el,i)=>{
+  el.style.transitionDelay = reduceMotion ? '0ms' : (i*70)+'ms';
+  io.observe(el);
+});
+if(finePointer && !reduceMotion){
+  document.querySelectorAll('.card').forEach(card=>{
+    card.addEventListener('mousemove',e=>{
+      const r=card.getBoundingClientRect();
+      const x=(e.clientX-r.left)/r.width-.5;
+      const y=(e.clientY-r.top)/r.height-.5;
+      card.style.transform=`translateY(-10px) rotateX(${-y*6}deg) rotateY(${x*6}deg)`;
+    });
+    card.addEventListener('mouseleave',()=>{card.style.transform='';});
+  });
+}
+</script>
+</body>
+</html>
