@@ -96,7 +96,8 @@ footer .paw{font-size:1.6rem;filter:drop-shadow(0 4px 0 var(--deep))}
 .shots-inner{background:linear-gradient(180deg,rgba(7,3,31,.72),rgba(7,3,31,.35) 45%,rgba(7,3,31,.78));padding:34px 28px 40px}
 .shots-inner h2{font-size:1.7rem;text-align:center;text-shadow:0 3px 14px rgba(0,0,0,.6)}
 .shots-inner>p{text-align:center;color:#e6e0ff;max-width:620px;margin:10px auto 6px}
-.shots-fan{display:flex;justify-content:center;align-items:flex-end;padding:44px 6px 18px;perspective:1400px}
+.shots-fan{display:flex;justify-content:center;align-items:flex-end;padding:44px 6px 18px;perspective:1400px;touch-action:pan-y}
+.shot img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 .shot{flex:0 1 150px;margin:0 -14px;border:none;padding:0;background:none;cursor:pointer;border-radius:22px;position:relative;transition:transform .5s var(--ease),filter .5s var(--ease),opacity .5s var(--ease);-webkit-tap-highlight-color:transparent}
 .shot img{display:block;width:100%;height:auto;border-radius:22px;border:2px solid rgba(255,255,255,.55);box-shadow:0 24px 44px -14px rgba(0,0,0,.75)}
 .shot span{position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);white-space:nowrap;font-family:Fredoka,sans-serif;font-weight:700;font-size:.92rem;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.8);opacity:0;transition:opacity .35s}
@@ -129,7 +130,7 @@ footer .paw{font-size:1.6rem;filter:drop-shadow(0 4px 0 var(--deep))}
 <article class="card full shots-card reveal">
 <div class="shots-inner">
 <h2>Conoce Luck Reveal por dentro</h2>
-<p>Pasa el cursor o toca una pantalla para verla al frente.</p>
+<p>Pasa el cursor, toca una pantalla o desliza con el dedo para verla al frente.</p>
 <div class="shots-fan" id="shotsFan">
 <button class="shot" type="button" aria-label="Pantalla Explora"><img src="pantalla-explora.webp" alt="Explora perfiles en Luck Reveal" width="540" height="960" loading="lazy"><span>Explora</span></button>
 <button class="shot" type="button" aria-label="Pantalla Chat Random"><img src="pantalla-chat-random.webp" alt="Chat Random en Luck Reveal" width="540" height="960" loading="lazy"><span>Chat Random</span></button>
@@ -237,11 +238,35 @@ if(shotsFan){
   const shots=[...shotsFan.querySelectorAll('.shot')];
   const activate=shot=>{shots.forEach(s=>s.classList.toggle('active',s===shot));shotsFan.classList.add('has-active');};
   const clear=()=>{shots.forEach(s=>s.classList.remove('active'));shotsFan.classList.remove('has-active');};
+  let swiped=false;
   shots.forEach(shot=>{
     shot.addEventListener('mouseenter',()=>activate(shot));
     shot.addEventListener('focus',()=>activate(shot));
-    shot.addEventListener('click',()=>{shot.classList.contains('active')&&!finePointer?clear():activate(shot);});
+    shot.addEventListener('click',()=>{
+      if(swiped){swiped=false;return;}
+      shot.classList.contains('active')&&!finePointer?clear():activate(shot);
+    });
   });
+  // Swipe táctil: deslizar a la izquierda trae la siguiente pantalla al
+  // frente y a la derecha la anterior (con vuelta al llegar al extremo).
+  // touch-action:pan-y deja pasar el scroll vertical de la página.
+  let touchX=null,touchY=null;
+  shotsFan.addEventListener('touchstart',e=>{
+    const t=e.changedTouches[0];touchX=t.clientX;touchY=t.clientY;
+  },{passive:true});
+  shotsFan.addEventListener('touchend',e=>{
+    if(touchX===null)return;
+    const t=e.changedTouches[0];
+    const dx=t.clientX-touchX,dy=t.clientY-touchY;
+    touchX=touchY=null;
+    if(Math.abs(dx)<40||Math.abs(dx)<=Math.abs(dy))return;
+    swiped=true;
+    const current=shots.findIndex(s=>s.classList.contains('active'));
+    const base=current<0?(dx<0?-1:0):current;
+    const next=(base+(dx<0?1:-1)+shots.length)%shots.length;
+    activate(shots[next]);
+  },{passive:true});
+  shotsFan.addEventListener('touchcancel',()=>{touchX=touchY=null;},{passive:true});
   shotsFan.addEventListener('mouseleave',clear);
   shotsFan.addEventListener('focusout',e=>{if(!shotsFan.contains(e.relatedTarget))clear();});
 }
