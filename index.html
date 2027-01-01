@@ -47,6 +47,9 @@ main{max-width:1040px;margin:0 auto;padding:36px 22px 80px;position:relative;z-i
 .hero p.sub{font-weight:500;opacity:.96;max-width:620px;margin-left:auto;margin-right:auto}
 .estado{display:inline-flex;align-items:center;gap:10px;margin-top:28px;padding:12px 20px;border-radius:999px;background:linear-gradient(180deg,#fff,#fff4e0);color:var(--deep);font-weight:800;font-size:.95rem;box-shadow:0 6px 0 var(--deep),0 14px 26px -8px rgba(196,79,0,.45)}
 .estado::before{content:"";width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#86efac,#22c55e);box-shadow:0 0 0 4px rgba(34,197,94,.25);animation:pulse 2s infinite}
+.play-btn{display:inline-flex;align-items:center;gap:12px;margin-top:28px;padding:16px 30px;border-radius:999px;background:linear-gradient(180deg,#1c1c22,#000);color:#fff;font-family:Fredoka,system-ui,sans-serif;font-weight:700;font-size:1.1rem;text-decoration:none;box-shadow:0 6px 0 var(--deep),0 18px 34px -10px rgba(0,0,0,.55);transition:transform .25s var(--ease)}
+.play-btn:hover{transform:translateY(-3px) scale(1.02)}
+.play-btn .play-tri{font-size:1.3rem;line-height:1}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
 .wide{grid-column:span 4}.small{grid-column:span 2}.full{grid-column:span 6}
 .gold{background:radial-gradient(500px 260px at 0 0,rgba(255,255,255,.6),transparent 60%),linear-gradient(150deg,#fff3c4,var(--gold));box-shadow:0 2px 0 rgba(255,255,255,.9) inset,0 10px 0 #d99a12,0 22px 44px -12px rgba(196,79,0,.4)}
@@ -121,7 +124,7 @@ footer .dev-sign{font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-s
 <span class="logo-wrap"><img class="logo" src="logo-luck-reveal.webp" alt="Luck Reveal" width="1000" height="833"></span>
 <p class="slogan">En mi app no pagas por ver quién te dio like. Juegas y te lo ganas.</p>
 <p class="sub">Una app para conocer gente donde no todo depende de una foto: conversa primero, juega, gana tokens y descubre quién conectó contigo.</p>
-<span class="estado">En prueba cerrada, camino a Google Play</span>
+<a class="play-btn" href="https://play.google.com/store/apps/details?id=com.vikali182.luckreveal.luck_reveal_aldebaran" target="_blank" rel="noopener"><span class="play-tri" aria-hidden="true">▶</span> Descárgala en Google Play</a>
 </header>
 <article class="card wide reveal"><div class="spotlight"></div><div class="ico" aria-hidden="true">💬</div><h2>El Muro</h2><p>Un tema nuevo cada día para empezar a platicar sin la presión de dar o recibir un like. El tema cambia a medianoche y la conversación empieza de cero.</p></article>
 <article class="card full gold reveal"><div class="spotlight"></div><div class="slot-wrap"><div><div class="ico" aria-hidden="true">🎰</div><h2>Casino y tokens</h2><p>Juega, gana tokens y úsalos en la tienda para revelar likes y matches. Cada día tienes una revelación gratis.</p></div><div><div class="slot-machine"><div class="slot-reel"><span id="reel1">🍒</span></div><div class="slot-reel"><span id="reel2">🍋</span></div><div class="slot-reel"><span id="reel3">🔔</span></div><button class="slot-spin-btn" id="spinBtn" type="button">Girar</button></div><div class="slot-result" id="slotResult">¡Tira para probar tu suerte!</div><p class="demo-note">Demo interactiva: los tokens de aquí son de práctica.</p></div></div></article>
